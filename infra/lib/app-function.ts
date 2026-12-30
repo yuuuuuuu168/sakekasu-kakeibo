@@ -15,7 +15,7 @@ const repoRoot = path.join(here, '..', '..');
  * AWS 側の都合で変わる。家計簿が黙って動かなくなる経路を残したくないので、
  * 使うものは全部こちらで持つ。関数あたり数 MB 増えるだけで、実害は無い。
  */
-const BUNDLING: BundlingOptions = { externalModules: [], target: 'node22', minify: true, sourceMap: false };
+const BUNDLING: BundlingOptions = { externalModules: [], target: 'node24', minify: true, sourceMap: false };
 
 export type AppFunctionProps = Omit<
   NodejsFunctionProps,
@@ -50,7 +50,7 @@ export function appFunction(scope: cdk.Stack, id: string, props: AppFunctionProp
     functionName,
     entry: path.join(repoRoot, `infra/lambda/${key}/index.ts`),
     handler: 'handler',
-    runtime: Runtime.NODEJS_22_X,
+    runtime: Runtime.NODEJS_24_X,
     architecture: Architecture.ARM_64,
     depsLockFilePath: path.join(repoRoot, 'package-lock.json'),
     bundling: BUNDLING,
