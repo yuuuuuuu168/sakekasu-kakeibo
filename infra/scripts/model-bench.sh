@@ -34,18 +34,19 @@ fi
 
 # 仕事 モデル effort 予算（ドル）
 plan=(
+  "ocr claude-sonnet-5-6 low 3"
   "ocr claude-sonnet-5-5 low 3"
   "ocr claude-haiku-5-5 low 1"
-  "ocr claude-opus-5-5 low 5"
-  "ocr claude-opus-5-5 medium 6"
-  "ocr claude-fable-5-1 low 10"
-  "ocr claude-fable-5-1 medium 12"
+  "ocr claude-opus-5-6 low 5"
+  "ocr claude-opus-5-6 medium 6"
+  "ocr claude-fable-5-2 low 10"
+  "ocr claude-fable-5-2 medium 9"
   "classify keywords low 0"
   "classify jev low 0"
   "classify claude-haiku-5-5 low 1"
-  "classify claude-sonnet-5-5 low 2"
-  "classify claude-opus-5-5 low 3"
-  "classify claude-fable-5-1 low 5"
+  "classify claude-sonnet-5-6 low 2"
+  "classify claude-opus-5-6 low 3"
+  "classify claude-fable-5-2 low 5"
 )
 
 for entry in "${plan[@]}"; do

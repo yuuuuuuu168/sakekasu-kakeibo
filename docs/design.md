@@ -140,7 +140,7 @@ HTTP API の経路は次のとおり。`POST /draft-entries` を除き、すべ�
 行は `expiresAt` の TTL で 1 日後に消える。ocr-receipt の権限も、この接頭辞の行の `UpdateItem` だけに絞っている。
 形の定義は `infra/lambda/shared/ocr-job.ts` にある。
 
-読み取りのモデルは Claude API（`claude-sonnet-5-5`）を既定にし、Bedrock（Sonnet 4.6）を控えに持つ
+読み取りのモデルは Claude API（`claude-sonnet-5-6`）を既定にし、Bedrock（Sonnet 4.6）を控えに持つ
 （`infra/lambda/ocr-receipt/llm.ts`）。Claude API は新しいモデルを早く使える。どちらにも同じ Messages API の形で頼む。
 
 - Claude API には API キーではなく Workload Identity Federation で入る。OCR の Lambda が STS の
@@ -277,7 +277,7 @@ Amazon、ホームセンター、ネットスーパー。これに当たった�
 ## カテゴリ判定（2 段）
 
 OCR とカテゴリ判定は別のモデルに分けている。画像から印字を起こすのは生成の仕事で Claude
-（Claude API / Sonnet 5.5。控えは Bedrock / Sonnet 4.6）、「食費か日用品か」は選択肢から 1 つ選ぶ仕事で Jev（TypeSafe）。
+（Claude API / Sonnet 5.6。控えは Bedrock / Sonnet 4.6）、「食費か日用品か」は選択肢から 1 つ選ぶ仕事で Jev（TypeSafe）。
 Jev は答えと一緒に校正された確信度（0〜1）を返すので、そのまま入れる・人に見せる・
 未分類に落とす、の線を数字で引ける。
 

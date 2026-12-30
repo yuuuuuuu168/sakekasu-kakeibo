@@ -300,7 +300,7 @@ context を消すと、OCR は Bedrock だけで読む構成に戻る（`LLM_PRO
 | 環境変数 | 値 | 意味 |
 | --- | --- | --- |
 | `LLM_PROVIDER` | `anthropic` / `bedrock` | 既定の呼び先。ID 連携の値が無ければ `bedrock` |
-| `ANTHROPIC_MODEL_OCR` | `claude-sonnet-5-5` | Claude API のモデル。精度が足りなければ `claude-opus-5-5` に上げる（`api-stack.ts`） |
+| `ANTHROPIC_MODEL_OCR` | `claude-sonnet-5-6` | Claude API のモデル。精度が足りなければ `claude-opus-5-6` に上げる（`api-stack.ts`） |
 | `BEDROCK_MODEL_ID` | `jp.anthropic.claude-sonnet-4-6` | 控えの Bedrock のモデル（推論プロファイル） |
 | `ANTHROPIC_FEDERATION_RULE_ID` ほか 3 つ | `cdk.json` の値 | ID 連携で交換するルール・組織・サービスアカウント・ワークスペース |
 
@@ -1092,7 +1092,7 @@ ID 連携のルールはロールの ARN を照合するので、OCR のルー�
 
 1 回の呼び出しで測るのは 1 つの組（仕事 × モデル × effort）。非同期で積む。同時実行は 1 なので、
 いくつ積んでも 1 本ずつ流れる（あふれた分は Lambda が最大 6 時間待たせる）。比べたい組の一式は
-`infra/scripts/model-bench.sh` にある（OCR 6 組・判定 6 組、各組の予算の合計は 48 ドル）。
+`infra/scripts/model-bench.sh` にある（OCR 7 組・判定 6 組、各組の予算の合計は 48 ドル）。
 
 ```sh
 bash infra/scripts/model-bench.sh dev 60 100
@@ -1107,7 +1107,7 @@ bash infra/scripts/model-bench.sh dev 60 100
 ```sh
 aws lambda invoke --function-name sakekasu-kakeibo-dev-model-bench --invocation-type Event \
   --cli-binary-format raw-in-base64-out \
-  --payload '{"task":"ocr","model":"claude-opus-5-5","effort":"medium","limit":30,"maxUsd":5}' /dev/null
+  --payload '{"task":"ocr","model":"claude-opus-5-6","effort":"medium","limit":30,"maxUsd":5}' /dev/null
 ```
 
 | 鍵 | 既定 | 意味 |
@@ -1161,7 +1161,7 @@ fields @timestamp, @message
 
 これまでに測った結果と、切り替えなかった理由は [model-bench-2026-10.md](model-bench-2026-10.md) にある。
 
-比べる相手は今の本番（OCR は `claude-sonnet-5-5` の effort `low`、判定は `jev`）で、同じ `offset` と `limit` の
+比べる相手は今の本番（OCR は `claude-sonnet-5-6` の effort `low`、判定は `jev`）で、同じ `offset` と `limit` の
 レシートで比べる。主の指標で本番を上回り、守る線をすべて満たした組だけを切り替えの候補にする。
 
 **OCR**
@@ -1201,7 +1201,7 @@ Claude に替えるなら、確信度の線（`packages/core/src/classify.ts` �
 | Lambda | 無料枠の中 |
 | API Gateway（HTTP API） | 月 0.01 ドル未満 |
 | CloudFront | 無料枠の中 |
-| Claude API（Claude Sonnet 5.5） | Claude の API クレジットで払う。レシート 1 枚で入力 2,000〜20,000・出力 1,000〜4,000 トークン（写真の枚数と長さによる）、1 回 0.01〜0.1 ドルほど |
+| Claude API（Claude Sonnet 5.6） | Claude の API クレジットで払う。レシート 1 枚で入力 2,000〜20,000・出力 1,000〜4,000 トークン（写真の枚数と長さによる）、1 回 0.01〜0.1 ドルほど |
 | Bedrock（Claude Sonnet 4.6） | Claude API で失敗したときの控え。読み直した分だけ。1 枚で 2〜3 円ほど |
 | Secrets Manager | 月 0.4 ドル。シークレット 1 個ぶん |
 | TypeSafe（Jev） | 入力 100 万トークンで 0.042 ドル、出力は無料。レシート 1 枚は 1,000 トークン未満 |
