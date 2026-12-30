@@ -1,3 +1,4 @@
+import { DEFAULT_ANTHROPIC_MODEL_OCR } from '../../ocr-receipt/llm-constants';
 import { describe, expect, it } from 'vitest';
 import { SEED_CATEGORIES, type Receipt } from '@kakeibo/core';
 import type { Draft } from '../../ocr-receipt/draft';
@@ -109,6 +110,10 @@ describe('pricing', () => {
   it('思考を含む出力と入力を、100 万トークンあたりの値で足す', () => {
     const price = priceOf('claude-opus-5-5')!;
     expect(costUsd({ input: 1_000_000, output: 100_000, thinking: 50_000, cacheRead: 0, cacheWrite: 0 }, price)).toBeCloseTo(6);
+  });
+
+  it('本番の OCR のモデルの料金が表にある', () => {
+    expect(priceOf(DEFAULT_ANTHROPIC_MODEL_OCR)).toBeDefined();
   });
 
   it('表に無いモデルは、渡された値があるときだけ数えられる', () => {

@@ -26,7 +26,7 @@
 | 店舗名の正規化 | 半角カナ・全角英数・店舗番号・Amazon の注文 ID を落として名寄せする |
 | 自動分類 | 国内でよく出る店を 160 件ほど初期搭載。カテゴリを直すと「この店は今後もこれ」を覚える |
 | 内訳待ち | コンビニ・ドラッグストア・スーパー・Amazon・居酒屋など、1 回の支払いに複数カテゴリが混ざる店に印を付ける。確定するまで画面に「この数字は甘い」と出続ける |
-| レシート OCR | Claude API（Claude Sonnet 5.5。失敗したら Bedrock の Sonnet 4.6）が店名・日付・合計・品目を読む。品目のカテゴリはここでは品目名の表で仮に付けるだけ |
+| レシート OCR | Claude API（Claude Sonnet 5.6。失敗したら Bedrock の Sonnet 4.6）が店名・日付・合計・品目を読む。品目のカテゴリはここでは品目名の表で仮に付けるだけ |
 | カテゴリ判定 | 品目名と店舗名を TypeSafe の Jev に聞き、大カテゴリ → 小カテゴリの 2 段で決める。確信度で「そのまま入れる / 人に見せる / 未分類に落とす」を分け、人が直した品目は覚える。判定が落ちても品目名の表とルールで先へ進む |
 | 大カテゴリと小カテゴリ | 2 段まで。上限と月次レポートは大カテゴリの単位で数える |
 | 値引き・チャージ | レシートの値引きの行は「値引き」カテゴリに入れる。PayPay や Suica へのチャージは振替として支出から外し、外した額は別に出す |
@@ -108,7 +108,7 @@ OCR のモデル ID とその IAM は、sakekasu-builder が同じアカウン�
 
 ### OCR は Claude API を ID 連携で呼び、Bedrock を控えに持つ
 
-OCR の既定の呼び先は Claude API（`claude-sonnet-5-5`）。新しいモデルを早く使えるため。Bedrock の Sonnet 4.6 は消さずに控えとして残し、Claude API で失敗したときは同じ頼みを Bedrock で読み直す。
+OCR の既定の呼び先は Claude API（`claude-sonnet-5-6`）。新しいモデルを早く使えるため。Bedrock の Sonnet 4.6 は消さずに控えとして残し、Claude API で失敗したときは同じ頼みを Bedrock で読み直す。
 
 Claude API には API キーではなく Workload Identity Federation で入る。OCR の Lambda が自分のロールで STS の `GetWebIdentityToken` を呼び、AWS が署名した JWT を Anthropic の短命のトークンと交換する。鍵を Secrets Manager にも環境変数にも置かないので、漏れる鍵が無い。
 
@@ -135,7 +135,7 @@ Claude API には API キーではなく Workload Identity Federation で入る�
 - AWS CDK + [cdkd](https://github.com/go-to-k/cdkd)（API Gateway HTTP API + Lambda + DynamoDB）
 - Amazon Cognito（4 アプリ共通のユーザープールとマネージドログイン）
 - AWS S3 + CloudFront（フロントの配信、レシート画像の保管）
-- Claude API（Claude Sonnet 5.5）※レシートの OCR。Workload Identity Federation で入り、API キーを持たない
+- Claude API（Claude Sonnet 5.6）※レシートの OCR。Workload Identity Federation で入り、API キーを持たない
 - Amazon Bedrock（Claude Sonnet 4.6）※OCR の控え（Claude API で失敗したとき）
 - TypeSafe Jev ※品目名と店舗名のカテゴリ判定。API キーは Secrets Manager
 - CloudWatch アラーム → 共通基盤の SNS → Slack

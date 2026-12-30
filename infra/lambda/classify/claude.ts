@@ -39,6 +39,9 @@ const MAX_TOKENS = 16_000;
 /** モデルが断ったとき。答えを作らずに失敗として数える */
 export class ClaudeRefusalError extends Error {}
 
+/** 答えがスキーマに合わないまま終わったとき（Sonnet 5.6 / Opus 5.6 から）。途中で切れた JSON を答えとして数えない */
+export class ClaudeSchemaError extends Error {}
+
 const ANSWER_SCHEMA = {
   type: 'object',
   properties: {
@@ -97,6 +100,10 @@ export async function askClaude(
     cacheWrite: message.usage.cache_creation_input_tokens ?? 0,
   };
   if (message.stop_reason === 'refusal') throw new ClaudeRefusalError('モデルが判定を断りました');
+  // SDK の型にまだ無い値なので、文字列として比べる
+  if ((message.stop_reason as string | null) === 'schema_enforcement_failed') {
+    throw new ClaudeSchemaError('モデルの答えがスキーマに合いませんでした');
+  }
 
   const text = message.content.map((block) => (block.type === 'text' ? block.text : '')).join('');
   return {

@@ -55,7 +55,7 @@ vi.mock('@aws-sdk/client-bedrock-runtime', () => ({
 const FEDERATION_ENV = {
   BEDROCK_MODEL_ID: 'jp.anthropic.claude-sonnet-4-6',
   LLM_PROVIDER: 'anthropic',
-  ANTHROPIC_MODEL_OCR: 'claude-sonnet-5-5',
+  ANTHROPIC_MODEL_OCR: 'claude-sonnet-5-6',
   ANTHROPIC_FEDERATION_RULE_ID: 'fdrl_test',
   ANTHROPIC_ORGANIZATION_ID: '00000000-0000-0000-0000-000000000000',
   ANTHROPIC_SERVICE_ACCOUNT_ID: 'svac_test',
@@ -106,7 +106,7 @@ afterEach(() => {
 describe('readConfig（呼び先の決め方）', () => {
   it('ID 連携の値が揃っていれば Claude API', async () => {
     const { readConfig } = await load(FEDERATION_ENV);
-    expect(readConfig(FEDERATION_ENV)).toMatchObject({ provider: 'anthropic', anthropicModel: 'claude-sonnet-5-5' });
+    expect(readConfig(FEDERATION_ENV)).toMatchObject({ provider: 'anthropic', anthropicModel: 'claude-sonnet-5-6' });
   });
 
   it('LLM_PROVIDER が anthropic でも、ID 連携の値が欠けていれば Bedrock だけで読む', async () => {
@@ -169,11 +169,11 @@ describe('readReceipt', () => {
     await expect(readReceipt(IMAGES, '読んで')).resolves.toEqual({
       text: '{"storeName":"Claude"}',
       provider: 'anthropic',
-      model: 'claude-sonnet-5-5',
+      model: 'claude-sonnet-5-6',
     });
 
     const [params] = anthropicCreate.mock.calls[0]!;
-    expect(params).toMatchObject({ model: 'claude-sonnet-5-5', output_config: { effort: 'low' } });
+    expect(params).toMatchObject({ model: 'claude-sonnet-5-6', output_config: { effort: 'low' } });
     expect(params.temperature).toBeUndefined();
     expect(params.messages[0].content).toEqual([
       { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: 'aGVsbG8=' } },

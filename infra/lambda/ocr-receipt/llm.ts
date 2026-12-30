@@ -153,7 +153,7 @@ async function viaAnthropic(client: Anthropic, content: ReturnType<typeof buildC
     /*
      * 思考は止められない世代なので、effort を low にして浅く速くする。印字を読む仕事で、
      * 考え込む余地が少ない。temperature は今の世代では既定値以外を受け付けないので渡さない。
-     * Sonnet 5.5 の between_tools は Opus に上げたときに弾かれるので使わない。
+     * 思考を減らす between_tools は Sonnet 5.5 だけのもので、今の世代では弾かれるので使わない。
      */
     output_config: { effort: 'low' },
     messages: [{ role: 'user', content }],

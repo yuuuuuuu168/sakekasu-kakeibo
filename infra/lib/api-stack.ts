@@ -42,8 +42,12 @@ import { userPoolRegion, type SharedAuth } from './shared-auth';
  * ```
  *
  * Haiku 4.5 では感熱紙の細かい印字や半角カナを読み違え、読めない欄を作り話で
- * 埋めることがあったので、jp. の推論プロファイルにある最新の Sonnet に上げた。
+ * 埋めることがあったので、Sonnet に上げた。
  * 振り先（ap-northeast-1 / ap-northeast-3）は 2026-10 に上のコマンドで確かめてある。
+ *
+ * Sonnet 5.5（jp.）と 5.6（global. だけ）もあるが、このアカウントでは利用契約が無く、
+ * 1 分あたりのトークン数の上限も 0 で呼べない（2026-12-30 に確認）。上げるなら先に契約と上限の
+ * 引き上げを済ませ、llm.ts の Bedrock 向けの temperature も外す（新しい世代は 400 で弾く）。
  */
 const BEDROCK_MODEL_ID = 'jp.anthropic.claude-sonnet-4-6';
 const BEDROCK_FOUNDATION_MODEL_ID = 'anthropic.claude-sonnet-4-6';

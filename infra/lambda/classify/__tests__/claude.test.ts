@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { ChoiceSpec } from '@kakeibo/core';
-import { ClaudeRefusalError, askClaude, parseClaudeAnswers } from '../claude';
+import { ClaudeRefusalError, ClaudeSchemaError, askClaude, parseClaudeAnswers } from '../claude';
 
 const specs: ChoiceSpec[] = [
   { name: '0', instructions: '「パン」は、家計のどの費目になりますか。', criteria: { food: '食費', daily: '日用品' } },
@@ -54,6 +54,13 @@ describe('askClaude', () => {
     const create = vi.fn().mockResolvedValue(message({ stop_reason: 'refusal', content: [] }));
     await expect(askClaude({ messages: { create } } as never, { model: 'm', effort: 'low' }, {}, specs)).rejects.toBeInstanceOf(
       ClaudeRefusalError,
+    );
+  });
+
+  it('答えがスキーマに合わないまま終わったら、読める JSON でも失敗にする', async () => {
+    const create = vi.fn().mockResolvedValue(message({ stop_reason: 'schema_enforcement_failed' }));
+    await expect(askClaude({ messages: { create } } as never, { model: 'm', effort: 'low' }, {}, specs)).rejects.toBeInstanceOf(
+      ClaudeSchemaError,
     );
   });
 });

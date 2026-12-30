@@ -43,7 +43,7 @@ inclusion: always
 - **配信**: S3 + CloudFront（OAC）。セキュリティヘッダも CDK の中
 - **デプロイ**: アプリ本体のスタックは cdkd（CloudFormation を通さない CDK のデプロイツール）で出す。
   cdkd 用ロールと Actions 用ロールのスタックだけは CloudFormation
-- **AI**: Claude API（Claude Sonnet 5.5、ID 連携で入る）※レシートの OCR。失敗したら Amazon Bedrock（Claude Sonnet 4.6）で読み直す。TypeSafe（Jev）※カテゴリ判定
+- **AI**: Claude API（Claude Sonnet 5.6、ID 連携で入る）※レシートの OCR。失敗したら Amazon Bedrock（Claude Sonnet 4.6）で読み直す。TypeSafe（Jev）※カテゴリ判定
 - **テスト**: Vitest + Testing Library + fast-check（プロパティベーステスト）
 
 UI コンポーネントのライブラリとルータは入れていない。画面が 6 枚しかないため。

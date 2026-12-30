@@ -328,7 +328,7 @@ describe('ApiStack', () => {
       Environment: {
         Variables: Match.objectLike({
           LLM_PROVIDER: 'anthropic',
-          ANTHROPIC_MODEL_OCR: 'claude-sonnet-5-5',
+          ANTHROPIC_MODEL_OCR: 'claude-sonnet-5-6',
           ANTHROPIC_FEDERATION_RULE_ID: 'fdrl_test',
           ANTHROPIC_ORGANIZATION_ID: '00000000-0000-0000-0000-000000000000',
           ANTHROPIC_SERVICE_ACCOUNT_ID: 'svac_test',
